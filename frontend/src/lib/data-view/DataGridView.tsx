@@ -29,6 +29,7 @@ interface DataGridViewProps<TData extends RowData> {
 
   selectable?: boolean;
 
+  showPagination?: boolean;
   pageSize?: number;
 
   columnsPerRow?: 1 | 2 | 3 | 4;
@@ -45,6 +46,7 @@ export function DataGridView<TData extends RowData>({
   searchable = true,
   searchPlaceholder = "Search...",
   selectable = false,
+  showPagination = true,
   pageSize = 12,
   columnsPerRow = 3,
   getRowId,
@@ -82,6 +84,9 @@ export function DataGridView<TData extends RowData>({
   });
 
   const rows = table.getRowModel().rows;
+  const displayedRows = showPagination
+    ? rows
+    : table.getPrePaginatedRowModel().rows;
 
   const gridClasses = {
     1: "grid-cols-1",
@@ -123,7 +128,7 @@ export function DataGridView<TData extends RowData>({
         </div>
       ) : (
         <div className={`grid gap-4 ${gridClasses[columnsPerRow]}`}>
-          {rows.map((row) => (
+          {displayedRows.map((row) => (
             <div key={row.id} className="relative">
               {selectable && (
                 <div className="absolute right-3 top-3 z-10">
@@ -147,30 +152,32 @@ export function DataGridView<TData extends RowData>({
           {table.getFilteredRowModel().rows.length === 1 ? "" : "s"}
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Previous
-          </Button>
+        {showPagination && (
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
+              Previous
+            </Button>
 
-          <span className="text-sm text-muted-foreground">
-            Page {table.state.pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
-          </span>
+            <span className="text-sm text-muted-foreground">
+              Page {table.state.pagination.pageIndex + 1} of{" "}
+              {table.getPageCount()}
+            </span>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Next
-          </Button>
-        </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+            >
+              Next
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

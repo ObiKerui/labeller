@@ -1,8 +1,8 @@
 import type { DataViewFeatures } from "@/lib/data-view/dataViewFeatures";
 import { type ColumnDef } from "@tanstack/react-table";
-import type { Statement } from "./types";
+import type { Dataset } from "./types";
 
-export const columns: ColumnDef<DataViewFeatures, Statement>[] = [
+export const columns: ColumnDef<DataViewFeatures, Dataset>[] = [
   {
     accessorKey: "name",
     header: "Name",

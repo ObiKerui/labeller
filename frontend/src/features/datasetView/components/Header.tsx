@@ -1,7 +1,11 @@
-export function Header() {
+interface HeaderProps {
+  datasetName: string;
+}
+
+export function Header({ datasetName }: HeaderProps) {
   return (
     <header className="flex h-12 items-center justify-between border-b px-4">
-      <h1 className="text-lg font-semibold">Dataset View</h1>
+      <h1 className="text-lg font-semibold">{datasetName}</h1>
       <div className="flex items-center gap-2">
         <button
           type="button"

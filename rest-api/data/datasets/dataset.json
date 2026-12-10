@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Ships Panned",
+    "description": "Ships panned image dataset",
+    "version": "1.0"
+  },
+  "licenses": [],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_01.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 2,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_02.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 3,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_03.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 4,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_04.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 5,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_05.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 6,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_06.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 7,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_07.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 8,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_08.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 9,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_09.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 10,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_10.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 11,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_11.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 12,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_12.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 13,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_13.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 14,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_14.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 15,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_15.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 16,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_16.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 17,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_17.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 18,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_18.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 19,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_19.png",
+      "width": 1661,
+      "height": 1014
+    },
+    {
+      "id": 20,
+      "file_name": "/home/craigsharp/projects/labeller-platform/rest-api/data/images/ships_panned_20.png",
+      "width": 1661,
+      "height": 1014
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 53250,
+      "bbox": [365, 280, 355, 150],
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 17072,
+      "bbox": [790, 390, 194, 88],
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 46475,
+      "bbox": [380, 495, 325, 143],
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 2,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 55800,
+      "bbox": [380, 310, 360, 155],
+      "iscrowd": 0
+    },
+    {
+      "id": 5,
+      "image_id": 2,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 49280,
+      "bbox": [400, 525, 320, 154],
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "object",
+      "supercategory": "object"
+    }
+  ]
+}

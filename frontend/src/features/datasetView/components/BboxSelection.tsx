@@ -2,16 +2,27 @@ import { DataGridView } from "@/lib/data-view/DataGridView";
 import { useAnnotations, type ImageAnnotation } from "@annotorious/react";
 import { BBoxAnnotation } from "./BBoxAnnotation";
 
-export function Selection() {
+interface BboxSelectionProps {
+  searchable?: boolean;
+  columnsPerRow?: 1 | 2 | 3 | 4;
+  showPagination?: boolean;
+}
+
+export function BboxSelection({
+  searchable = false,
+  columnsPerRow = 1,
+  showPagination = false,
+}: BboxSelectionProps) {
   const annotations = useAnnotations();
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col gap-2 p-2">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col gap-2 p-2">
       <DataGridView
         data={annotations}
-        searchable={false}
-        columnsPerRow={1}
+        searchable={searchable}
+        columnsPerRow={columnsPerRow}
         columns={[]}
+        showPagination={showPagination}
         renderItem={(annotation: ImageAnnotation) => (
           <BBoxAnnotation annotation={annotation} />
         )}

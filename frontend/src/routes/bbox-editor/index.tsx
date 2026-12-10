@@ -1,10 +1,7 @@
-import { EditorLayout } from "@/features/bboxEditor/components/EditorLayout";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/bbox-editor/")({
-  component: RouteComponent,
+  beforeLoad: () => {
+    throw redirect({ to: "/datasets" });
+  },
 });
-
-function RouteComponent() {
-  return <EditorLayout />;
-}

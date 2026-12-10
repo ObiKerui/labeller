@@ -14,6 +14,7 @@ import { Route as BboxEditorRouteRouteImport } from './routes/bbox-editor/route'
 import { Route as ImagesToDatasetRouteImport } from './routes/images-to-dataset'
 import { Route as VideoToDatasetRouteImport } from './routes/video-to-dataset'
 import { Route as BboxEditorIndexRouteImport } from './routes/bbox-editor/index'
+import { Route as BboxEditorDatasetIdRouteImport } from './routes/bbox-editor/$datasetId'
 import { Route as DatasetsIndexRouteImport } from './routes/datasets/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const BboxEditorIndexRoute = BboxEditorIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BboxEditorRouteRoute,
 } as any)
+const BboxEditorDatasetIdRoute = BboxEditorDatasetIdRouteImport.update({
+  id: '/$datasetId',
+  path: '/$datasetId',
+  getParentRoute: () => BboxEditorRouteRoute,
+} as any)
 const DatasetsIndexRoute = DatasetsIndexRouteImport.update({
   id: '/datasets/',
   path: '/datasets/',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/bbox-editor': typeof BboxEditorRouteRouteWithChildren
   '/images-to-dataset': typeof ImagesToDatasetRoute
   '/video-to-dataset': typeof VideoToDatasetRoute
+  '/bbox-editor/$datasetId': typeof BboxEditorDatasetIdRoute
   '/bbox-editor/': typeof BboxEditorIndexRoute
   '/datasets/': typeof DatasetsIndexRoute
 }
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/images-to-dataset': typeof ImagesToDatasetRoute
   '/video-to-dataset': typeof VideoToDatasetRoute
+  '/bbox-editor/$datasetId': typeof BboxEditorDatasetIdRoute
   '/bbox-editor': typeof BboxEditorIndexRoute
   '/datasets': typeof DatasetsIndexRoute
 }
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/bbox-editor': typeof BboxEditorRouteRouteWithChildren
   '/images-to-dataset': typeof ImagesToDatasetRoute
   '/video-to-dataset': typeof VideoToDatasetRoute
+  '/bbox-editor/$datasetId': typeof BboxEditorDatasetIdRoute
   '/bbox-editor/': typeof BboxEditorIndexRoute
   '/datasets/': typeof DatasetsIndexRoute
 }
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/bbox-editor'
     | '/images-to-dataset'
     | '/video-to-dataset'
+    | '/bbox-editor/$datasetId'
     | '/bbox-editor/'
     | '/datasets/'
   fileRoutesByTo: FileRoutesByTo
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/images-to-dataset'
     | '/video-to-dataset'
+    | '/bbox-editor/$datasetId'
     | '/bbox-editor'
     | '/datasets'
   id:
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '/bbox-editor'
     | '/images-to-dataset'
     | '/video-to-dataset'
+    | '/bbox-editor/$datasetId'
     | '/bbox-editor/'
     | '/datasets/'
   fileRoutesById: FileRoutesById
@@ -142,6 +154,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BboxEditorIndexRouteImport
       parentRoute: typeof BboxEditorRouteRoute
     }
+    '/bbox-editor/$datasetId': {
+      id: '/bbox-editor/$datasetId'
+      path: '/$datasetId'
+      fullPath: '/bbox-editor/$datasetId'
+      preLoaderRoute: typeof BboxEditorDatasetIdRouteImport
+      parentRoute: typeof BboxEditorRouteRoute
+    }
     '/datasets/': {
       id: '/datasets/'
       path: '/datasets'
@@ -153,10 +172,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface BboxEditorRouteRouteChildren {
+  BboxEditorDatasetIdRoute: typeof BboxEditorDatasetIdRoute
   BboxEditorIndexRoute: typeof BboxEditorIndexRoute
 }
 
 const BboxEditorRouteRouteChildren: BboxEditorRouteRouteChildren = {
+  BboxEditorDatasetIdRoute: BboxEditorDatasetIdRoute,
   BboxEditorIndexRoute: BboxEditorIndexRoute,
 }
 

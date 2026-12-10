@@ -1,4 +1,5 @@
 import os
+from pathlib import Path as FilePath
 
 from dotenv import load_dotenv
 
@@ -13,11 +14,6 @@ def get_database_url() -> str:
 API_HOST = os.getenv("API_HOST", "0.0.0.0")
 API_PORT = os.getenv("API_PORT", "8000")
 
-NODE_RED_URL = os.getenv(
-    "NODE_RED_URL",
-    "http://localhost:1880",
-)
-
 MQTT_HOST = os.getenv(
     "MQTT_HOST",
     "localhost",
@@ -30,22 +26,6 @@ MQTT_PORT = int(
     )
 )
 
-NODE_RED_MQTT_HOST = os.getenv(
-    "NODE_RED_MQTT_HOST",
-    "localhost",
-)
-
-NODE_RED_MQTT_PORT = int(
-    os.getenv(
-        "NODE_RED_MQTT_PORT",
-        "1883",
-    )
-)
-
-GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv(
-    "GOOGLE_SERVICE_ACCOUNT_FILE",
-)
-
-NATWEST_GOOGLE_DRIVE_FOLDER_ID = os.getenv("NATWEST_GOOGLE_DRIVE_FOLDER_ID")
-GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID")
-ENERGY_BILLS_FOLDER_ID = os.getenv("ENERGY_BILLS_FOLDER_ID")
+DATA_DIRECTORY = FilePath(__file__).resolve().parents[1] / "data"
+IMAGE_DIRECTORY = DATA_DIRECTORY / "images"
+DATASETS_DIRECTORY = DATA_DIRECTORY / "datasets"

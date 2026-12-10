@@ -5,11 +5,9 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from rest_api.config import API_HOST, API_PORT, NODE_RED_URL
-from rest_api.routes.bills import router as bills_router
-from rest_api.routes.drive import router as drive_router
-from rest_api.routes.statements import router as statements_router
-from rest_api.services.node_red_service import NodeRedService
+from rest_api.config import API_HOST, API_PORT
+from rest_api.routes.datasets import router as datasets_router
+from rest_api.routes.images import router as images_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -21,9 +19,6 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.node_red_service = NodeRedService(
-        base_url=NODE_RED_URL,
-    )
 
     # app.state.mqtt_service = MqttService(
     #     host=MQTT_HOST,
@@ -59,9 +54,8 @@ app.add_middleware(
 #     pool_pre_ping=True,
 # )
 
-app.include_router(statements_router.router)
-app.include_router(drive_router.router)
-app.include_router(bills_router.router)
+app.include_router(images_router.router)
+app.include_router(datasets_router.router)
 
 @app.get("/health", tags=["health"])
 def health():
