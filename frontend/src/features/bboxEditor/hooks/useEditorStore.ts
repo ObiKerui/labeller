@@ -12,7 +12,10 @@ interface EditorState {
   selectedImageId: number | null;
   setSelectedImageId: (imageId: number | null) => void;
   annotationsByImageId: Record<number, ImageAnnotation[]>;
-  setImageAnnotations: (imageId: number, annotations: ImageAnnotation[]) => void;
+  setImageAnnotations: (
+    imageId: number,
+    annotations: ImageAnnotation[],
+  ) => void;
   draftDatasetId: string | null;
   draftDataset: CocoDataset | null;
   isDraftDirty: boolean;
@@ -23,7 +26,7 @@ interface EditorState {
 
 export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
   createScopedImmerStore<EditorState>((set) => ({
-    drawingEnabled: true,
+    drawingEnabled: false,
     labelSize: "medium",
     selectedImageId: null,
     annotationsByImageId: {},

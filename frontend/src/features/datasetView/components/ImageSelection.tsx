@@ -30,6 +30,7 @@ export function ImageSelection({
         columnsPerRow={columnsPerRow}
         columns={[]}
         showPagination={showPagination}
+        pageSize={8}
         renderItem={(image: CocoImage) => (
           <ImageElement
             image={image}

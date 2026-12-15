@@ -14,7 +14,10 @@ export const api = {
     apiClient.get<DatasetSummary[]>("/datasets").then((r) => r.data),
 };
 
-export function getDatasetImageUrl(image: CocoImage) {
+export function getDatasetImageUrl(
+  image: CocoImage,
+  size: "full" | "thumbnail" = "thumbnail",
+): string {
   const filename = image.file_name.split(/[\\/]/).pop();
   if (!filename) {
     throw new Error("Dataset image file_name must include a filename");
@@ -22,6 +25,6 @@ export function getDatasetImageUrl(image: CocoImage) {
 
   return apiClient.getUri({
     url: `/images/${encodeURIComponent(filename)}`,
-    params: { size: "full" },
+    params: { size },
   });
 }

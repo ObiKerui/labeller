@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { useAnnotator } from "@annotorious/react";
 import { Plus } from "lucide-react";
 
