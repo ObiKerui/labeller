@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import {
   OpenSeadragonAnnotator,
   OpenSeadragonViewer,
+  useSelection,
 } from "@annotorious/react";
 import "@annotorious/react/annotorious-react.css";
 import { useMemo } from "react";
@@ -17,6 +18,9 @@ interface EditorCanvasProps {
 }
 
 export function EditorCanvas({ dataset }: EditorCanvasProps) {
+  const { selected } = useSelection();
+  const hasSelection = selected.length > 0;
+
   const drawingEnabled = useEditorStore((state) => state.drawingEnabled);
   const labelSize = useEditorStore((state) => state.labelSize);
   const selectedImageId = useEditorStore((state) => state.selectedImageId);
@@ -64,8 +68,9 @@ export function EditorCanvas({ dataset }: EditorCanvasProps) {
           <div className="relative h-[calc(100vh-9rem)] min-h-64 w-full overflow-hidden">
             <OpenSeadragonViewer
               className={cn("h-full w-full", {
-                "cursor-grab": !drawingEnabled,
-                "cursor-crosshair": drawingEnabled,
+                "cursor-move": hasSelection,
+                "cursor-crosshair": drawingEnabled && !hasSelection,
+                "cursor-grab": !drawingEnabled && !hasSelection,
               })}
               options={options}
             />
