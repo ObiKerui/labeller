@@ -24,7 +24,8 @@ interface EditorState {
     annotations: CocoAnnotation[],
   ) => void;
 
-  markDraftSaved: (dataset: CocoDataset) => void;
+  draftRevision: number;
+  markDraftSaved: (dataset: CocoDataset, savedRevision: number) => void;
 }
 
 export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
@@ -62,9 +63,33 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
         state.nextAnnotationId =
           Math.max(0, ...dataset.annotations.map(({ id }) => id)) + 1;
       }),
+    // updateImageAnnotations: (image_id, annotations) =>
+    //   set((state) => {
+    //     if (!state.draftDataset) {
+    //       return;
+    //     }
+
+    //     state.draftDataset.annotations = [
+    //       ...state.draftDataset.annotations.filter(
+    //         (ann) => ann.image_id !== image_id,
+    //       ),
+    //       ...annotations,
+    //     ];
+    //     state.isDraftDirty = true;
+    //     state.draftRevision++;
+    //   }),
+
     updateImageAnnotations: (image_id, annotations) =>
       set((state) => {
-        if (!state.draftDataset) {
+        if (!state.draftDataset) return;
+
+        const existingAnnotations = state.draftDataset.annotations.filter(
+          (ann) => ann.image_id === image_id,
+        );
+
+        if (
+          JSON.stringify(existingAnnotations) === JSON.stringify(annotations)
+        ) {
           return;
         }
 
@@ -74,7 +99,9 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
           ),
           ...annotations,
         ];
+
         state.isDraftDirty = true;
+        state.draftRevision++;
       }),
 
     allocateNextAnnotationId: () => {
@@ -86,9 +113,14 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
 
       return id;
     },
-    markDraftSaved: (dataset) =>
+    draftRevision: 0,
+    markDraftSaved: (dataset, savedRevision) =>
       set((state) => {
-        state.draftDataset = structuredClone(dataset);
-        state.isDraftDirty = false;
+        state.draftDatasetId = dataset.id;
+
+        if (state.draftRevision === savedRevision) {
+          state.draftDataset = structuredClone(dataset);
+          state.isDraftDirty = false;
+        }
       }),
   }));

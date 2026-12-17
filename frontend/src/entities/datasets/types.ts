@@ -10,6 +10,7 @@ export interface DatasetSummary {
 }
 
 export interface CocoDataset {
+  id: string;
   info: CocoDatasetInfo;
   licenses: CocoLicense[];
   images: CocoImage[];

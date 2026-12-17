@@ -10,6 +10,14 @@ export const api = {
       .get<CocoDataset>(`/datasets/${encodeURIComponent(datasetId)}`)
       .then((r) => r.data),
 
+  createCocoDataset: (dataset: CocoDataset) =>
+    apiClient.post<CocoDataset>("/datasets", dataset).then((r) => r.data),
+
+  updateCocoDataset: (datasetId: string, dataset: CocoDataset) =>
+    apiClient
+      .put<CocoDataset>(`/datasets/${encodeURIComponent(datasetId)}`, dataset)
+      .then((r) => r.data),
+
   listDatasetSummaries: () =>
     apiClient.get<DatasetSummary[]>("/datasets").then((r) => r.data),
 };
