@@ -1,6 +1,6 @@
 import type { CocoCategory } from "@/entities/datasets/types";
 import { cn } from "@/lib/utils";
-import { IdCardLanyardIcon } from "lucide-react";
+import { TagsIcon } from "lucide-react";
 
 interface LabelElementProps {
   cocoCategory: CocoCategory;
@@ -28,7 +28,7 @@ export function LabelElement({
       )}
     >
       <div className="flex items-center justify-center gap-2 pl-3">
-        <IdCardLanyardIcon size={18} />
+        <TagsIcon size={18} />
         <div className="flex min-w-0 flex-col font-medium">
           <span>
             {id}: {fileName}

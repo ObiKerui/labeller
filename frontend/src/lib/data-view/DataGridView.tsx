@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { DefaultPaginationProps } from "./DefaultPagination";
 import { useState } from "react";
 
 import {
@@ -9,11 +10,12 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 
 import { dataViewFeatures } from "./dataViewFeatures";
+import { DefaultPagination } from "./DefaultPagination";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface DataGridViewProps<TData extends RowData> {
   data: TData[];
@@ -26,10 +28,12 @@ interface DataGridViewProps<TData extends RowData> {
 
   searchable?: boolean;
   searchPlaceholder?: string;
+  getSearchText?: (item: TData) => string;
 
   selectable?: boolean;
 
   showPagination?: boolean;
+  renderPagination?: (props: DefaultPaginationProps) => ReactNode;
   pageSize?: number;
 
   columnsPerRow?: 1 | 2 | 3 | 4;
@@ -45,8 +49,10 @@ export function DataGridView<TData extends RowData>({
   emptyMessage = "No results.",
   searchable = true,
   searchPlaceholder = "Search...",
+  getSearchText,
   selectable = false,
   showPagination = true,
+  renderPagination,
   pageSize = 12,
   columnsPerRow = 3,
   getRowId,
@@ -55,20 +61,27 @@ export function DataGridView<TData extends RowData>({
   const [globalFilter, setGlobalFilter] = useState("");
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
+  const filteredData =
+    globalFilter.trim() && getSearchText
+      ? data.filter((item) =>
+          getSearchText(item)
+            .toLowerCase()
+            .includes(globalFilter.trim().toLowerCase()),
+        )
+      : data;
+
   const table = useTable({
     features: dataViewFeatures,
 
-    data,
+    data: filteredData,
     columns,
 
     state: {
       sorting,
-      globalFilter,
       rowSelection,
     },
 
     onSortingChange: setSorting,
-    onGlobalFilterChange: setGlobalFilter,
     onRowSelectionChange: setRowSelection,
 
     enableRowSelection: selectable,
@@ -95,90 +108,88 @@ export function DataGridView<TData extends RowData>({
     4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
   };
 
+  const paginationProps: DefaultPaginationProps = {
+    pageIndex: table.state.pagination.pageIndex,
+    pageCount: table.getPageCount(),
+    canPreviousPage: table.getCanPreviousPage(),
+    canNextPage: table.getCanNextPage(),
+    previousPage: () => table.previousPage(),
+    nextPage: () => table.nextPage(),
+    goToPage: (page) => table.setPageIndex(page),
+  };
+
   if (loading) {
     return (
-      <div className="rounded-lg border p-8 text-center text-sm text-muted-foreground">
+      <div className="text-muted-foreground rounded-lg border p-8 text-center text-sm">
         Loading...
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      {searchable && (
-        <div className="flex items-center justify-between gap-4">
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      {searchable && getSearchText && (
+        <div className="flex shrink-0 items-center justify-between gap-4">
           <Input
             placeholder={searchPlaceholder}
             value={globalFilter}
-            onChange={(event) => table.setGlobalFilter(event.target.value)}
+            onChange={(event) => {
+              setGlobalFilter(event.target.value);
+              table.setPageIndex(0);
+            }}
             className="max-w-sm"
           />
 
           {selectable && (
-            <div className="text-sm text-muted-foreground">
-              {Object.keys(rowSelection).length} selected
+            <div className="text-muted-foreground text-sm">
+              {table.getSelectedRowModel().rows.length} selected
             </div>
           )}
         </div>
       )}
 
-      {rows.length === 0 ? (
-        <div className="rounded-lg border p-8 text-center text-sm text-muted-foreground">
-          {emptyMessage}
-        </div>
-      ) : (
-        <div className={`grid gap-4 ${gridClasses[columnsPerRow]}`}>
-          {displayedRows.map((row) => (
-            <div key={row.id} className="relative">
-              {selectable && (
-                <div className="absolute right-3 top-3 z-10">
-                  <Checkbox
-                    checked={row.getIsSelected()}
-                    onCheckedChange={(checked) => row.toggleSelected(!!checked)}
-                    aria-label="Select item"
-                  />
-                </div>
-              )}
-
-              {renderItem(row.original)}
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="p-1">
+          {displayedRows.length === 0 ? (
+            <div className="text-muted-foreground rounded-lg border p-8 text-center text-sm">
+              {emptyMessage}
             </div>
-          ))}
+          ) : (
+            <div className={`grid gap-4 ${gridClasses[columnsPerRow]}`}>
+              {displayedRows.map((row) => (
+                <div key={row.id} className="relative">
+                  {selectable && (
+                    <div className="absolute top-3 right-3 z-10">
+                      <Checkbox
+                        checked={row.getIsSelected()}
+                        onCheckedChange={(checked) =>
+                          row.toggleSelected(!!checked)
+                        }
+                        aria-label="Select item"
+                      />
+                    </div>
+                  )}
+
+                  {renderItem(row.original)}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </ScrollArea>
+      {showPagination && (
+        <div className="mt-auto flex shrink-0 items-center justify-between">
+          <div className="text-muted-foreground text-sm">
+            {table.getFilteredRowModel().rows.length} results
+          </div>
+
+          {renderPagination ? (
+            renderPagination(paginationProps)
+          ) : (
+            <DefaultPagination {...paginationProps} />
+          )}
         </div>
       )}
-
-      <div className="flex items-center justify-between">
-        <div className="text-sm text-muted-foreground">
-          {table.getFilteredRowModel().rows.length} result
-          {table.getFilteredRowModel().rows.length === 1 ? "" : "s"}
-        </div>
-
-        {showPagination && (
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-            >
-              Previous
-            </Button>
-
-            <span className="text-sm text-muted-foreground">
-              Page {table.state.pagination.pageIndex + 1} of{" "}
-              {table.getPageCount()}
-            </span>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-            >
-              Next
-            </Button>
-          </div>
-        )}
-      </div>
     </div>
   );
 }

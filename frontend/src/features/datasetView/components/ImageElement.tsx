@@ -1,7 +1,18 @@
 import { Button } from "@/components/ui/button";
 import type { CocoImage } from "@/entities/datasets";
 import { getDatasetImageUrl } from "@/entities/datasets/api";
+import { useEditorStore } from "@/features/bboxEditor/hooks/useEditorStore";
 import { cn } from "@/lib/utils";
+import { BoxIcon } from "lucide-react";
+
+export function BboxCount({ annotationCount }: { annotationCount: number }) {
+  return (
+    <span className="text-muted-foreground flex h-full items-center gap-2">
+      <BoxIcon className="size-6! shrink-0" />
+      {annotationCount}
+    </span>
+  );
+}
 
 interface ImageElementProps {
   image: CocoImage;
@@ -12,6 +23,13 @@ interface ImageElementProps {
 export function ImageElement({ image, selected, onSelect }: ImageElementProps) {
   const fileName = image.file_name.split(/[\\/]/).pop() || `Image ${image.id}`;
   const imageUrl = getDatasetImageUrl(image);
+
+  const annotationCount = useEditorStore(
+    (state) =>
+      state.draftDataset?.annotations.filter(
+        (annotation) => annotation.image_id === image.id,
+      ).length ?? 0,
+  );
 
   return (
     <Button
@@ -27,16 +45,13 @@ export function ImageElement({ image, selected, onSelect }: ImageElementProps) {
       )}
     >
       <div className="w-20 shrink-0 self-stretch overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={fileName}
-          className="h-full w-full object-cover"
-        />
+        <img src={imageUrl} alt="" className="h-full w-full object-cover" />
       </div>
 
-      <span className="min-w-0 flex-1 self-start truncate pt-3 font-medium">
-        {fileName}
-      </span>
+      <div className="flex h-full min-w-0 flex-1 flex-col gap-1 self-start pt-3">
+        <span>{fileName}</span>
+        {annotationCount > 0 && <BboxCount annotationCount={annotationCount} />}
+      </div>
     </Button>
   );
 }

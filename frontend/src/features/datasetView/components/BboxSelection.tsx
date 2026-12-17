@@ -1,7 +1,7 @@
+import type { EditorAnnotation } from "@/features/bboxEditor/lib/annotationMapper";
 import { DataGridView } from "@/lib/data-view/DataGridView";
 import { useAnnotations } from "@annotorious/react";
 import { BBoxAnnotation } from "./BBoxAnnotation";
-import type { EditorAnnotation } from "@/features/bboxEditor/lib/annotationMapper";
 
 interface BboxSelectionProps {
   searchable?: boolean;

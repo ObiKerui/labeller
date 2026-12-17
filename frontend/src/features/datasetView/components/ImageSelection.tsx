@@ -29,7 +29,7 @@ export function ImageSelection({
         searchable={searchable}
         columnsPerRow={columnsPerRow}
         columns={[]}
-        showPagination={showPagination}
+        showPagination={true}
         pageSize={8}
         renderItem={(image: CocoImage) => (
           <ImageElement

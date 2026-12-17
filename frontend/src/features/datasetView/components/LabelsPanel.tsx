@@ -4,7 +4,7 @@ import { useAnnotationActions } from "@/features/bboxEditor/hooks/useAnnotationA
 import { useAnnotationSelection } from "@/features/bboxEditor/hooks/useAnnotationSelection";
 import { getAnnotationCategory } from "@/features/bboxEditor/lib/annotationUtils";
 import { DataGridView } from "@/lib/data-view/DataGridView";
-import { IdCardLanyardIcon } from "lucide-react";
+import { HashIcon, TagsIcon, XIcon } from "lucide-react";
 import { LabelElement } from "./LabelsElement";
 
 export function LabelsPanel({ dataset }: { dataset: CocoDataset }) {
@@ -15,27 +15,36 @@ export function LabelsPanel({ dataset }: { dataset: CocoDataset }) {
     : null;
 
   return (
-    <div>
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
       <div className="flex justify-between p-2">
-        <h2 className="flex items-center gap-2 text-lg font-medium">
-          <IdCardLanyardIcon size={20} />
-          {category !== null
-            ? `${category?.id} ${category?.name}`
-            : "Labels Panel"}
-        </h2>
+        <div>
+          <h2 className="flex items-center gap-2 text-lg font-medium">
+            <TagsIcon size={20} />
+            {category !== null
+              ? `${category?.id} ${category?.name}`
+              : "Labels Panel"}
+          </h2>
+          <span className="text-muted-foreground flex items-center gap-2 pl-6">
+            <HashIcon size={14} />
+            {activeAnnotation ? activeAnnotation.properties?.cocoId : "None"}
+            <span>annotation</span>
+          </span>
+        </div>
         <Button
           variant={"outline"}
           type="button"
           onClick={clearSelection}
           className="hover:cursor-pointer"
         >
-          Close
+          <XIcon />
+          Deselect
         </Button>
       </div>
       <div className="flex h-full min-h-0 w-full min-w-0 flex-col gap-2 p-2">
         <DataGridView
           data={dataset.categories}
           searchable={true}
+          getSearchText={(category) => `${category.id} ${category.name}`}
           columnsPerRow={2}
           columns={[]}
           showPagination={true}
