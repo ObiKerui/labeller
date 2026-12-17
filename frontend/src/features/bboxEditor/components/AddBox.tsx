@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useAnnotator } from "@annotorious/react";
 import { Plus } from "lucide-react";
+import { useAnnotationSelection } from "../hooks/useAnnotationSelection";
 
 interface EditorModeButtonProps {
   drawingEnabled: boolean;
@@ -12,7 +11,7 @@ export function AddBoxButton({
   drawingEnabled,
   onDrawingEnabledChange,
 }: EditorModeButtonProps) {
-  const annotator = useAnnotator();
+  const { clearSelection } = useAnnotationSelection();
 
   return (
     <Button
@@ -22,7 +21,7 @@ export function AddBoxButton({
       onClick={() => {
         const nextDrawingEnabled = !drawingEnabled;
         if (nextDrawingEnabled) {
-          annotator.state.selection.clear();
+          clearSelection();
         }
         onDrawingEnabledChange(nextDrawingEnabled);
       }}

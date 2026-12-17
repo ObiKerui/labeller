@@ -1,6 +1,7 @@
 import { DataGridView } from "@/lib/data-view/DataGridView";
-import { useAnnotations, type ImageAnnotation } from "@annotorious/react";
+import { useAnnotations } from "@annotorious/react";
 import { BBoxAnnotation } from "./BBoxAnnotation";
+import type { EditorAnnotation } from "@/features/bboxEditor/lib/annotationMapper";
 
 interface BboxSelectionProps {
   searchable?: boolean;
@@ -13,7 +14,7 @@ export function BboxSelection({
   columnsPerRow = 1,
   showPagination = false,
 }: BboxSelectionProps) {
-  const annotations = useAnnotations();
+  const annotations = useAnnotations<EditorAnnotation>();
 
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col gap-2 p-2">
@@ -23,10 +24,12 @@ export function BboxSelection({
         columnsPerRow={columnsPerRow}
         columns={[]}
         showPagination={showPagination}
-        renderItem={(annotation: ImageAnnotation) => (
+        renderItem={(annotation: EditorAnnotation) => (
           <BBoxAnnotation annotation={annotation} />
         )}
-        getRowId={(annotation) => annotation.id}
+        getRowId={(annotation) =>
+          String(annotation.properties?.cocoId ?? annotation.id)
+        }
         loading={false}
         emptyMessage="No items selected."
       />

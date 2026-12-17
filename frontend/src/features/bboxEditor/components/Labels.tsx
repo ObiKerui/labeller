@@ -1,6 +1,8 @@
 import { useAnnotations, useViewer } from "@annotorious/react";
 import { useEffect, useState } from "react";
-import type { LabelSize } from "../hooks/useEditorStore";
+
+import { useEditorStore, type LabelSize } from "../hooks/useEditorStore";
+import { getAnnotationLabel } from "../lib/annotationUtils";
 
 const LABEL_SIZE_CLASSES: Record<LabelSize, string> = {
   small: "px-2 py-0.5 text-xs",
@@ -10,6 +12,7 @@ const LABEL_SIZE_CLASSES: Record<LabelSize, string> = {
 
 interface AnnotationLabelPosition {
   id: string;
+  label: string;
   x: number;
   y: number;
 }
@@ -17,6 +20,11 @@ interface AnnotationLabelPosition {
 export function AnnotationLabels({ size }: { size: LabelSize }) {
   const annotations = useAnnotations();
   const viewer = useViewer();
+
+  const categories = useEditorStore(
+    (state) => state.draftDataset?.categories ?? [],
+  );
+
   const [positions, setPositions] = useState<AnnotationLabelPosition[]>([]);
 
   useEffect(() => {
@@ -24,7 +32,9 @@ export function AnnotationLabels({ size }: { size: LabelSize }) {
 
     function updatePositions() {
       setPositions(
-        annotations.map(({ id, target }) => {
+        annotations.map((annotation) => {
+          const { id, target } = annotation;
+
           const { minX, minY } = target.selector.geometry.bounds;
           const viewportPoint = viewer.viewport.imageToViewportCoordinates(
             minX,
@@ -35,7 +45,12 @@ export function AnnotationLabels({ size }: { size: LabelSize }) {
             true,
           );
 
-          return { id, x: pixelPoint.x, y: pixelPoint.y };
+          return {
+            id,
+            label: getAnnotationLabel(annotation, categories),
+            x: pixelPoint.x,
+            y: pixelPoint.y,
+          };
         }),
       );
     }
@@ -52,17 +67,17 @@ export function AnnotationLabels({ size }: { size: LabelSize }) {
       viewer.removeHandler("open", updatePositions);
       viewer.removeHandler("resize", updatePositions);
     };
-  }, [annotations, viewer]);
+  }, [annotations, categories, viewer]);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10">
-      {positions.map(({ id, x, y }) => (
+      {positions.map(({ id, label, x, y }) => (
         <span
           key={id}
           className={`absolute -translate-y-full rounded-t bg-gray-400/75 leading-none font-medium text-white ${LABEL_SIZE_CLASSES[size]}`}
           style={{ left: x, top: y }}
         >
-          Box
+          {label}
         </span>
       ))}
     </div>

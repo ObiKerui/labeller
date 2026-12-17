@@ -1,5 +1,4 @@
 import { createScopedImmerStore } from "@/lib/createScopedStore";
-import type { ImageAnnotation } from "@annotorious/react";
 import type { CocoAnnotation, CocoDataset } from "@/entities/datasets/types";
 
 export type LabelSize = "small" | "medium" | "large";
@@ -11,16 +10,20 @@ interface EditorState {
   setLabelSize: (size: LabelSize) => void;
   selectedImageId: number | null;
   setSelectedImageId: (imageId: number | null) => void;
-  annotationsByImageId: Record<number, ImageAnnotation[]>;
-  setImageAnnotations: (
-    imageId: number,
-    annotations: ImageAnnotation[],
-  ) => void;
+
+  nextAnnotationId: number;
+  allocateNextAnnotationId: () => number;
+
   draftDatasetId: string | null;
   draftDataset: CocoDataset | null;
   isDraftDirty: boolean;
+
   initializeDraft: (datasetId: string, dataset: CocoDataset) => void;
-  updateDraftAnnotations: (annotations: CocoAnnotation[]) => void;
+  updateImageAnnotations: (
+    image_id: number,
+    annotations: CocoAnnotation[],
+  ) => void;
+
   markDraftSaved: (dataset: CocoDataset) => void;
 }
 
@@ -33,6 +36,7 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
     draftDatasetId: null,
     draftDataset: null,
     isDraftDirty: false,
+    nextAnnotationId: 1,
     setDrawingEnabled: (enabled) =>
       set((state) => {
         state.drawingEnabled = enabled;
@@ -45,10 +49,6 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
       set((state) => {
         state.selectedImageId = imageId;
       }),
-    setImageAnnotations: (imageId, annotations) =>
-      set((state) => {
-        state.annotationsByImageId[imageId] = annotations;
-      }),
     initializeDraft: (datasetId, dataset) =>
       set((state) => {
         if (state.draftDatasetId === datasetId) {
@@ -58,16 +58,34 @@ export const { Provider: EditorStoreProvider, useScopedStore: useEditorStore } =
         state.draftDatasetId = datasetId;
         state.draftDataset = structuredClone(dataset);
         state.isDraftDirty = false;
+
+        state.nextAnnotationId =
+          Math.max(0, ...dataset.annotations.map(({ id }) => id)) + 1;
       }),
-    updateDraftAnnotations: (annotations) =>
+    updateImageAnnotations: (image_id, annotations) =>
       set((state) => {
         if (!state.draftDataset) {
           return;
         }
 
-        state.draftDataset.annotations = structuredClone(annotations);
+        state.draftDataset.annotations = [
+          ...state.draftDataset.annotations.filter(
+            (ann) => ann.image_id !== image_id,
+          ),
+          ...annotations,
+        ];
         state.isDraftDirty = true;
       }),
+
+    allocateNextAnnotationId: () => {
+      let id = 0;
+
+      set((state) => {
+        id = state.nextAnnotationId++;
+      });
+
+      return id;
+    },
     markDraftSaved: (dataset) =>
       set((state) => {
         state.draftDataset = structuredClone(dataset);

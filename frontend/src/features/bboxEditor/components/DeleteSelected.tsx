@@ -1,23 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { useAnnotationStore, useSelection } from "@annotorious/react";
 import { Trash2 } from "lucide-react";
+import { useAnnotationActions } from "../hooks/useAnnotationActions";
+import { useAnnotationSelection } from "../hooks/useAnnotationSelection";
 
 export function DeleteSelectedAnnotationsButton() {
-  const { selected } = useSelection();
-  const annotationStore = useAnnotationStore();
-
-  function deleteSelectedAnnotations() {
-    selected.forEach(({ annotation }) => {
-      annotationStore?.deleteAnnotation(annotation.id);
-    });
-  }
+  const { selectedAnnotations } = useAnnotationSelection();
+  const { deleteSelectedAnnotations } = useAnnotationActions();
 
   return (
     <Button
       type="button"
       variant="destructive"
       onClick={deleteSelectedAnnotations}
-      disabled={selected.length === 0 || !annotationStore}
+      disabled={selectedAnnotations.length === 0}
     >
       <Trash2 aria-hidden="true" />
       Delete selected
