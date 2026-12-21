@@ -17,28 +17,26 @@
         "clear": false
       }
     },
-    // {
-    //   "label": "API",
-    //   "type": "shell",
-    //   "command": "source .venv/bin/activate && rest_api",
-    //   "options": {
-    //     "cwd": "${workspaceFolder}/rest-api",
-    //     "shell": {
-    //       "executable": "/bin/bash",
-    //       "args": ["-c"]
-    //     }
-    //   },
-    //   "presentation": {
-    //     "echo": true,
-    //     "reveal": "always",
-    //     "focus": false,
-    //     "panel": "shared",
-    //     "showReuseMessage": true,
-    //     "clear": false
-    //   }
-    // },
     {
-      "label": "API",
+      "label": "Object DetectorAPI",
+      "type": "shell",
+      "command": "${workspaceFolder}/object-detector/.venv/bin/object_detector",
+      "options": {
+        "cwd": "${workspaceFolder}/object-detector"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "Rest API",
       "type": "shell",
       "command": "${workspaceFolder}/rest-api/.venv/bin/rest_api",
       "options": {

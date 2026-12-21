@@ -64,7 +64,7 @@ export function EditorCanvas({ dataset }: EditorCanvasProps) {
           imageUrl={imageUrl}
         />
         <div className="flex w-full flex-col items-start">
-          <EditorToolbar />
+          <EditorToolbar dataset={dataset} />
           <div className="relative h-[calc(100vh-9rem)] min-h-64 w-full overflow-hidden">
             <OpenSeadragonViewer
               className={cn("h-full w-full", {

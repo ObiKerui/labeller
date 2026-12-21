@@ -1,16 +1,18 @@
+import type { CocoDataset } from "@/entities/datasets/types";
 import { useEditorStore } from "../hooks/useEditorStore";
 import { AddBoxButton } from "./AddBox";
 import { DeleteSelectedAnnotationsButton } from "./DeleteSelected";
 import { ZoomControls } from "./EditorZoomControls";
+import { AutoLabelControl } from "@/features/autoLabeller/components/AutoLabelControl";
 
-export function EditorToolbar() {
+export function EditorToolbar({ dataset }: { dataset: CocoDataset }) {
   const drawingEnabled = useEditorStore((state) => state.drawingEnabled);
   const setDrawingEnabled = useEditorStore((state) => state.setDrawingEnabled);
   const labelSize = useEditorStore((state) => state.labelSize);
   const setLabelSize = useEditorStore((state) => state.setLabelSize);
 
   return (
-    <div className="border-muted-foreground/20 bg-background flex w-full flex-wrap items-center justify-start gap-2 rounded-sm border p-1">
+    <div className="border-muted-foreground/20 bg-background flex w-full flex-wrap items-center justify-start gap-2 rounded-sm border p-1 px-2">
       <AddBoxButton
         drawingEnabled={drawingEnabled}
         onDrawingEnabledChange={setDrawingEnabled}
@@ -39,6 +41,7 @@ export function EditorToolbar() {
       </label>
       <ZoomControls />
       <DeleteSelectedAnnotationsButton />
+      <AutoLabelControl dataset={dataset} />
     </div>
   );
 }

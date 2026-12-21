@@ -186,3 +186,5 @@ $RECYCLE.BIN/
 # Uncomment if vendor wheels should be generated during deployment
 
 vendor/*.whl
+
+secrets/

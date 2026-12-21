@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import { apiClient } from "./apiClient";
 
 export interface PaginatedResponse<T> {
@@ -16,21 +17,24 @@ export function createRestResource<
   T,
   TCreate = Partial<T>,
   TUpdate = Partial<T>,
->(resource: string, extensions: Record<string, unknown> = {}) {
+>(
+  resource: string,
+  client: AxiosInstance = apiClient,
+  extensions: Record<string, unknown> = {},
+) {
   const base = `/${resource}`;
 
   return {
     list: (params?: object) =>
-      apiClient.get<T[]>(base, { params }).then((r) => r.data),
+      client.get<T[]>(base, { params }).then((r) => r.data),
     listPaginated: (params: PaginatedParams & object) =>
-      apiClient.get<PaginatedResponse<T>>(base, { params }).then((r) => r.data),
-    get: (id: string) => apiClient.get<T>(`${base}/${id}`).then((r) => r.data),
-    create: (body: TCreate) =>
-      apiClient.post<T>(base, body).then((r) => r.data),
+      client.get<PaginatedResponse<T>>(base, { params }).then((r) => r.data),
+    get: (id: string) => client.get<T>(`${base}/${id}`).then((r) => r.data),
+    create: (body: TCreate) => client.post<T>(base, body).then((r) => r.data),
     update: (id: string, body: TUpdate) =>
-      apiClient.patch<T>(`${base}/${id}`, body).then((r) => r.data),
+      client.patch<T>(`${base}/${id}`, body).then((r) => r.data),
     remove: (id: string) =>
-      apiClient.delete<void>(`${base}/${id}`).then((r) => r.data),
+      client.delete<void>(`${base}/${id}`).then((r) => r.data),
 
     ...extensions,
   };

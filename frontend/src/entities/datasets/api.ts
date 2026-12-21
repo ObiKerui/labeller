@@ -36,3 +36,13 @@ export function getDatasetImageUrl(
     params: { size },
   });
 }
+
+export async function getDatasetImageBlob(image: CocoImage): Promise<Blob> {
+  const response = await fetch(getDatasetImageUrl(image, "full"), {
+    credentials: "same-origin",
+  });
+  if (!response.ok) {
+    throw new Error(`Unable to load image (HTTP ${response.status})`);
+  }
+  return response.blob();
+}

@@ -1,4 +1,8 @@
-import axios from "axios";
+import axios, { type AxiosRequestConfig } from "axios";
+
+export function createApiClient(config: AxiosRequestConfig) {
+  return axios.create(config);
+}
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? "/api",
